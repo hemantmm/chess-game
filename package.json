@@ -8,10 +8,14 @@
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
-    "test": "node --test server/*.test.js"
+    "test": "node --test server/*.test.js",
+    "test:browser": "playwright test tests"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": ""
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }

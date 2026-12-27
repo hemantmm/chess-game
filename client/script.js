@@ -809,6 +809,9 @@
         }
         const resigningColor = app.mode === 'ai' ? app.aiHumanColor : app.state.turn;
         app.state = Engine.resignGame(app.state, resigningColor);
+        app.undoStack = [];
+        cancelAiTimer();
+        closePromotionModal();
         clearSelection();
         renderAll();
     });

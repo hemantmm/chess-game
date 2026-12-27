@@ -205,6 +205,7 @@
         const prev = app.state;
         try {
             const next = Engine.makeMove(prev, movePayload);
+            // Only save positions before a human move, so Undo never hands the turn to the bot.
             app.undoStack.push(prev);
             app.state = next;
             playSoundForState(prev, next);
@@ -223,6 +224,7 @@
         cancelAiTimer();
         app.aiThinking = true;
         renderStatus();
+        renderControls();
 
         app.aiTimerId = setTimeout(() => {
             app.aiTimerId = null;
@@ -235,7 +237,6 @@
             const move = AI.chooseBestMove(prev, app.aiDifficulty);
             app.aiThinking = false;
             if (move) {
-                app.undoStack.push(prev);
                 app.state = Engine.makeMove(prev, move);
                 playSoundForState(prev, app.state);
             }
@@ -786,16 +787,7 @@
     el.undoBtn.addEventListener('click', () => {
         if (app.mode === 'online' || app.undoStack.length === 0 || app.aiThinking) return;
         clearSelection();
-        if (app.mode === 'ai') {
-            // Undo back to the human's turn
-            let restored = app.undoStack.pop();
-            while (restored && restored.turn !== app.aiHumanColor && app.undoStack.length > 0) {
-                restored = app.undoStack.pop();
-            }
-            if (restored) app.state = restored;
-        } else {
-            app.state = app.undoStack.pop();
-        }
+        app.state = app.undoStack.pop();
         renderAll();
     });
 

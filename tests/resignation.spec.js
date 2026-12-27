@@ -1,20 +1,4 @@
-const { test, expect } = require('@playwright/test');
-const { createChessServer } = require('../server/server');
-
-let server;
-
-test.beforeAll(async () => {
-    ({ server } = createChessServer());
-    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-});
-
-test.afterAll(async () => {
-    await new Promise(resolve => server.close(resolve));
-});
-
-test.beforeEach(async ({ page }) => {
-    await page.goto(`http://127.0.0.1:${server.address().port}`);
-});
+const { test, expect } = require('./fixtures');
 
 async function playE4(page) {
     await page.getByRole('button', { name: /^e2,/ }).click();
